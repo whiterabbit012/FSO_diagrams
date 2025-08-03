@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant User
+    participant Browser
+    participant JavaScript
+    participant Server
+
+    User->>Browser: Types note and clicks Save
+    Browser->>JavaScript: Trigger event listener
+    JavaScript->>Server: POST new note data
+    activate Server
+    Note right of JavaScript: JS sends note to backend via HTTP
+    Server-->>JavaScript: Response OK
+    deactivate Server
+    JavaScript->>DOM: Add note to the page (update view)
+    Note right of DOM: Note appears visually on page
+
